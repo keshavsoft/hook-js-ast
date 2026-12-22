@@ -502,7 +502,7 @@ function generate(e, t) {
 	let n = new State(t);
 	return n.generator[e.type](e, n), n.output;
 }
-// src/v2/insertStatementAndShift.js
+// src/v3/insertStatementAndShift.js
 var shiftNodePositions = (e, t, n) => {
 	if (e && typeof e == "object") {
 		if (Array.isArray(e)) e.forEach((e) => shiftNodePositions(e, t, n));
@@ -535,6 +535,14 @@ var shiftNodePositions = (e, t, n) => {
 	for (let e = a; e < i.length; e++) shiftNodePositions(i[e], d, f);
 	if (Array.isArray(e.comments)) for (let t of e.comments) Number.isInteger(t.start) && t.start >= p && shiftNodePositions(t, d, f);
 	return i.splice(a, 0, n), e.body = i, Number.isInteger(e.end) && (e.end += d), Array.isArray(e.range) && Number.isInteger(e.range[1]) && (e.range[1] += d), Number.isInteger(e.loc?.end?.line) && (e.loc.end.line += f), e;
+}, meta = {
+	name: "hook-js-ast",
+	version: "1.3.1"
+}, registerGlobal = (e) => {
+	e && typeof globalThis < "u" && (globalThis.ks ??= {}, globalThis.ks.ast ??= {}, globalThis.ks.ast.hook = {
+		meta,
+		hookFunc: e
+	});
 }, replacePlaceholders = (e, t) => {
 	let n = JSON.stringify(e);
 	for (let [e, r] of Object.entries(t)) n = n.split(e).join(r);
@@ -547,4 +555,5 @@ var shiftNodePositions = (e, t, n) => {
 	}
 	return baseAst;
 };
+registerGlobal(startFunc);
 export { startFunc as default };

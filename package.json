@@ -1,0 +1,46 @@
+{
+  "name": "hook-js-ast",
+  "version": "1.2.1",
+  "description": "Pure ESTree AST analyzer returning structural knowledge JSON (imports, exports, function bodies, and route calls).",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "docs",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "npx @keshavsoft/build-cli",
+    "check": "node scripts/check.mjs",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://keshavsoft.github.io/hook-js-ast/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/keshavsoft/hook-js-ast.git"
+  },
+  "bugs": {
+    "url": "https://github.com/keshavsoft/hook-js-ast/issues"
+  },
+  "keywords": [
+    "ast",
+    "estree",
+    "hook-js-ast",
+    "static-analysis",
+    "json",
+    "keshavsoft"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "astring": "^1.9.0"
+  }
+}

@@ -537,7 +537,7 @@ var shiftNodePositions = (e, t, n) => {
 	return i.splice(a, 0, n), e.body = i, Number.isInteger(e.end) && (e.end += d), Array.isArray(e.range) && Number.isInteger(e.range[1]) && (e.range[1] += d), Number.isInteger(e.loc?.end?.line) && (e.loc.end.line += f), e;
 }, meta = {
 	name: "hook-js-ast",
-	version: "1.3.1"
+	version: "1.4.1"
 }, registerGlobal = (e) => {
 	e && typeof globalThis < "u" && (globalThis.ks ??= {}, globalThis.ks.ast ??= {}, globalThis.ks.ast.hook = {
 		meta,

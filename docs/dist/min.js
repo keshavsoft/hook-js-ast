@@ -657,7 +657,7 @@ var shiftNodePositions = (e, t, n) => {
 	return i.splice(a, 0, n), e.body = i, Number.isInteger(e.end) && (e.end += d), Array.isArray(e.range) && Number.isInteger(e.range[1]) && (e.range[1] += d), Number.isInteger(e.loc?.end?.line) && (e.loc.end.line += f), e;
 }, meta = {
 	name: "hook-js-ast",
-	version: "1.4.2"
+	version: "1.4.3"
 }, registerGlobal = (e) => {
 	e && typeof globalThis < "u" && (globalThis.ks ??= {}, globalThis.ks.ast ??= {}, globalThis.ks.ast.hook = {
 		meta,
@@ -669,7 +669,9 @@ var shiftNodePositions = (e, t, n) => {
 	return JSON.parse(n);
 }, startFunc = ({ baseAst, insertIndexString, blankLinesAfter, astToInsert, replacements, showLog = !1 }) => {
 	showLog && console.log("insertIndexString : ", insertIndexString);
-	const knowledge = analyzeAst(baseAst), startIndex = eval(insertIndexString);
+	const knowledge = analyzeAst(baseAst);
+	showLog && console.log("knowledge : ", knowledge);
+	const startIndex = eval(insertIndexString);
 	if (startIndex && console.log("startIndex : ", startIndex), astToInsert) {
 		let e = replacePlaceholders(astToInsert, replacements);
 		insertStatementAndShift(baseAst, Number.isInteger(startIndex) ? startIndex : baseAst.body.length, e, blankLinesAfter);

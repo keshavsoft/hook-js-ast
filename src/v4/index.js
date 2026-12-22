@@ -17,6 +17,9 @@ const startFunc = ({ baseAst, insertIndexString,
     if (showLog) console.log("insertIndexString : ", insertIndexString);
 
     const knowledge = analyzeAst(baseAst);
+
+    if (showLog) console.log("knowledge : ", knowledge);
+
     const startIndex = eval(insertIndexString);
 
     if (startIndex) console.log("startIndex : ", startIndex);

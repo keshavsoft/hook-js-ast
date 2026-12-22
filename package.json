@@ -41,6 +41,7 @@
   ],
   "license": "MIT",
   "dependencies": {
+    "ast-knowledge": "^1.2.1",
     "astring": "^1.9.0"
   }
 }

@@ -1,3 +1,5 @@
+import analyzeAst from "ast-knowledge";
+
 import insertStatementAndShift from "./insertStatementAndShift.js";
 import registerGlobal from "./register/index.js";
 
@@ -14,7 +16,7 @@ const startFunc = ({ baseAst, insertIndexString,
     blankLinesAfter, astToInsert, replacements, showLog = false }) => {
     if (showLog) console.log("insertIndexString : ", insertIndexString);
 
-    const knowledge = window.ks.ast.knowledge.analyzeAst(baseAst);
+    const knowledge = analyzeAst(baseAst);
     const startIndex = eval(insertIndexString);
 
     if (startIndex) console.log("startIndex : ", startIndex);

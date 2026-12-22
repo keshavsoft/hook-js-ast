@@ -1,3 +1,123 @@
+// node_modules/ast-knowledge/src/v2/extractVariableDeclaration.js
+var startFunc$1 = (e = []) => {
+	let t = [];
+	return e.forEach((e, n) => {
+		if (e.type !== "VariableDeclaration") return;
+		let r = (e.specifiers ?? []).map((e) => e.local?.name).filter(Boolean);
+		t.push({
+			index: n,
+			source: e.source?.value ?? null,
+			locals: r
+		});
+	}), {
+		count: t.length,
+		startIndex: t.length ? t[0].index : -1,
+		endIndex: t.length ? t[t.length - 1].index : -1,
+		items: t
+	};
+}, extractImports = (e = []) => {
+	let t = [];
+	return e.forEach((e, n) => {
+		if (e.type !== "ImportDeclaration") return;
+		let r = (e.specifiers ?? []).map((e) => e.local?.name).filter(Boolean);
+		t.push({
+			index: n,
+			source: e.source?.value ?? null,
+			locals: r
+		});
+	}), {
+		count: t.length,
+		startIndex: t.length ? t[0].index : -1,
+		endIndex: t.length ? t[t.length - 1].index : -1,
+		items: t
+	};
+}, EXPORT_TYPES = /* @__PURE__ */ new Set([
+	"ExportDefaultDeclaration",
+	"ExportNamedDeclaration",
+	"ExportAllDeclaration"
+]), resolveExportName = (e) => e ? e.type === "Identifier" ? e.name : e.id?.name ? e.id.name : null : null, extractExports = (e = []) => {
+	let t = [], n = null;
+	return e.forEach((e, r) => {
+		if (!EXPORT_TYPES.has(e.type)) return;
+		let i = {
+			index: r,
+			type: e.type,
+			declarationType: e.declaration?.type ?? null,
+			name: resolveExportName(e.declaration)
+		};
+		t.push(i), e.type === "ExportDefaultDeclaration" && (n = i);
+	}), {
+		count: t.length,
+		startIndex: t.length ? t[0].index : -1,
+		endIndex: t.length ? t[t.length - 1].index : -1,
+		defaultExport: n,
+		items: t
+	};
+}, ROUTE_METHODS = /* @__PURE__ */ new Set([
+	"route",
+	"get",
+	"post",
+	"put",
+	"delete",
+	"patch",
+	"use"
+]), extractRouteCallsFromBody = (e = [], t = "program") => {
+	let n = [];
+	return e.forEach((e, r) => {
+		if (e.type !== "ExpressionStatement") return;
+		let i = e.expression;
+		if (i?.type !== "CallExpression" || i.callee?.type !== "MemberExpression") return;
+		let a = i.callee.property?.name ?? null;
+		ROUTE_METHODS.has(a) && n.push({
+			index: r,
+			scope: t,
+			object: i.callee.object?.name ?? null,
+			method: a,
+			path: i.arguments?.[0]?.value ?? null
+		});
+	}), n;
+}, resolveFunctionNode = (e) => e.type === "FunctionDeclaration" ? e : e.type === "ExportDefaultDeclaration" && e.declaration?.type === "FunctionDeclaration" ? e.declaration : null, extractFunctionBodies = (e = []) => {
+	let t = [];
+	return e.forEach((e, n) => {
+		let r = resolveFunctionNode(e), i = r?.body?.body;
+		if (!Array.isArray(i)) return;
+		let a = r.id?.name ?? "anonymous", o = i.findIndex((e) => e.type === "ReturnStatement");
+		t.push({
+			name: a,
+			programIndex: n,
+			statementCount: i.length,
+			returnIndex: o,
+			routeCalls: extractRouteCallsFromBody(i, `function:${a}`)
+		});
+	}), t;
+}, meta$1 = {
+	name: "ast-knowledge",
+	version: "1.2.1"
+}, registerGlobal$1 = (e) => {
+	e && typeof globalThis < "u" && (globalThis.ks ??= {}, globalThis.ks.ast ??= {}, globalThis.ks.ast.knowledge = {
+		meta: meta$1,
+		analyzeAst: e
+	});
+}, analyzeAst = (e) => {
+	let t = e?.body ?? [], n = startFunc$1(t), r = extractImports(t), i = extractExports(t), a = extractFunctionBodies(t), o = [...extractRouteCallsFromBody(t, "program"), ...a.flatMap((e) => e.routeCalls)];
+	return {
+		summary: {
+			sourceType: e?.sourceType ?? null,
+			totalStatements: t.length,
+			importCount: r.count,
+			exportCount: i.count,
+			functionBodyCount: a.length,
+			variableCount: t.filter((e) => e.type === "VariableDeclaration").length,
+			routeCallCount: o.length
+		},
+		imports: r,
+		exports: i,
+		functionBodies: a,
+		routeCalls: o,
+		variableDeclaration: n
+	};
+};
+registerGlobal$1(analyzeAst);
 // node_modules/astring/dist/astring.mjs
 var { stringify } = JSON;
 /* c8 ignore if */
@@ -549,7 +669,7 @@ var shiftNodePositions = (e, t, n) => {
 	return JSON.parse(n);
 }, startFunc = ({ baseAst, insertIndexString, blankLinesAfter, astToInsert, replacements, showLog = !1 }) => {
 	showLog && console.log("insertIndexString : ", insertIndexString);
-	const knowledge = window.ks.ast.knowledge.analyzeAst(baseAst), startIndex = eval(insertIndexString);
+	const knowledge = analyzeAst(baseAst), startIndex = eval(insertIndexString);
 	if (startIndex && console.log("startIndex : ", startIndex), astToInsert) {
 		let e = replacePlaceholders(astToInsert, replacements);
 		insertStatementAndShift(baseAst, Number.isInteger(startIndex) ? startIndex : baseAst.body.length, e, blankLinesAfter);

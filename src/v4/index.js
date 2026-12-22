@@ -22,7 +22,7 @@ const startFunc = ({ baseAst, insertIndexString,
 
     const startIndex = eval(insertIndexString);
 
-    if (startIndex) console.log("startIndex : ", startIndex);
+    if (showLog) console.log("startIndex : ", startIndex);
 
     if (astToInsert) {
         const declarationToInsert = replacePlaceholders(astToInsert, replacements);

@@ -10,13 +10,13 @@ test("inserts declaration after variableDeclaration", () => {
     console.log("templates : ", templates);
 
     let baseAst = templates?.estree;
+    let astToInsert = snippet?.estree;
 
     hookJs({
         baseAst, insertIndexString: "knowledge?.imports?.endIndex",
-        blankLinesAfter: true, astToInsert: snippet,
+        blankLinesAfter: true, astToInsert,
         replacements: {}, showLog: false
     });
 
     console.log("aaaaaaa : ", baseAst);
-
 });

@@ -502,7 +502,7 @@ function generate(e, t) {
 	let n = new State(t);
 	return n.generator[e.type](e, n), n.output;
 }
-// src/v3/insertStatementAndShift.js
+// src/v4/insertStatementAndShift.js
 var shiftNodePositions = (e, t, n) => {
 	if (e && typeof e == "object") {
 		if (Array.isArray(e)) e.forEach((e) => shiftNodePositions(e, t, n));
@@ -547,9 +547,10 @@ var shiftNodePositions = (e, t, n) => {
 	let n = JSON.stringify(e);
 	for (let [e, r] of Object.entries(t)) n = n.split(e).join(r);
 	return JSON.parse(n);
-}, startFunc = (baseAst, insertIndexString, blankLinesAfter, astToInsert, replacements) => {
+}, startFunc = ({ baseAst, insertIndexString, blankLinesAfter, astToInsert, replacements, showLog = !1 }) => {
+	showLog && console.log("insertIndexString : ", insertIndexString);
 	const knowledge = window.ks.ast.knowledge.analyzeAst(baseAst), startIndex = eval(insertIndexString);
-	if (astToInsert) {
+	if (startIndex && console.log("startIndex : ", startIndex), astToInsert) {
 		let e = replacePlaceholders(astToInsert, replacements);
 		insertStatementAndShift(baseAst, Number.isInteger(startIndex) ? startIndex : baseAst.body.length, e, blankLinesAfter);
 	}

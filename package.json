@@ -1,6 +1,6 @@
 {
   "name": "hook-js-ast",
-  "version": "1.2.1",
+  "version": "1.4.1",
   "description": "Pure ESTree AST analyzer returning structural knowledge JSON (imports, exports, function bodies, and route calls).",
   "type": "module",
   "main": "./src/index.js",
